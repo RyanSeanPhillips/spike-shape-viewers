@@ -1,7 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Figures 1–2 · Spike shape and neuronal dynamics</title>
+<title>Figures 1–2 · Spike shape and neuronal dynamics</title><script id="hosted-figure-visits">
+(() => {
+  'use strict';
+  if (window !== window.top || location.origin !== 'https://ryanseanphillips.github.io') return;
+  if (location.pathname !== '/spike-shape-viewers/fig1_fig2_interactive.html') return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  const page = { s: 'site', h: location.hostname, p: location.pathname };
+  function send(fields) {
+    try {
+      fetch('https://ryansphillips.com/px/collect', {
+        method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        keepalive: true, body: JSON.stringify({ ...page, ...fields })
+      }).catch(() => {});
+    } catch { /* The viewer remains usable without analytics. */ }
+  }
+  let ref = '';
+  try { ref = new URL(document.referrer).hostname; } catch {}
+  const visible = () => document.visibilityState === 'visible' ? 1 : 0;
+  send({ r: ref, a: visible() });
+  const ping = () => send({ e: 'ping', a: visible() });
+  let timer;
+  function update() {
+    clearInterval(timer);
+    if (visible()) timer = setInterval(ping, 45000);
+  }
+  update();
+  document.addEventListener('visibilitychange', () => { update(); ping(); });
+})();
+</script>
+
 <style>html,body{height:100%;margin:0;background:#202528}iframe{display:block;width:100%;height:100%;border:0}</style>
 </head><body><iframe id="explorer" title="Figures 1–2 interactive explorer"></iframe>
 <noscript>This interactive figure requires JavaScript.</noscript>
