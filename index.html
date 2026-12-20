@@ -3,19 +3,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive figures · Spike shape and breathing rhythms</title>
+<script id="hosted-figure-visits">
+(() => {
+  'use strict';
+  if (window !== window.top || location.origin !== 'https://ryanseanphillips.github.io') return;
+  const root = '/spike-shape-viewers/';
+  const file = "index.html";
+  const index = file === 'index.html';
+  if (location.pathname !== root + file && !(index && location.pathname === root)) return;
+  const tags = new URLSearchParams(location.search).getAll('src');
+  const src = tags.length === 1 && ['coverletter','main','si','biorxiv'].includes(tags[0]) ? tags[0] : '';
+  const suffix = src ? '?src=' + src : '';
+  if (index && src) document.addEventListener('DOMContentLoaded', () => {
+    for (const a of document.querySelectorAll('a[data-viewer]')) a.search = suffix;
+  });
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  const page = { s: 'site', h: location.hostname, p: location.pathname + suffix };
+  function send(fields) {
+    try {
+      fetch('https://ryansphillips.com/px/collect', {
+        method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        keepalive: true, body: JSON.stringify({ ...page, ...fields })
+      }).catch(() => {});
+    } catch { /* Analytics must never interrupt the figure or download. */ }
+  }
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a[data-offline]');
+    if (!a || event.defaultPrevented || !["fig1_fig2_interactive.html", "fig3_interactive.html", "Fig5_animated.html"].includes(a.download)) return;
+    send({ e: 'download', l: (src || (index ? 'index' : 'untagged')) + ' · ' + a.download });
+  });
+  if (index) return;
+  let ref = '';
+  try { ref = new URL(document.referrer).hostname; } catch {}
+  const visible = () => document.visibilityState === 'visible' ? 1 : 0;
+  send({ r: ref, a: visible() });
+  const ping = () => send({ e: 'ping', a: visible() });
+  let timer;
+  function update() {
+    clearInterval(timer);
+    if (visible()) timer = setInterval(ping, 45000);
+  }
+  update();
+  document.addEventListener('visibilitychange', () => { update(); ping(); });
+})();
+</script>
+
 <style>
 body{margin:10vh auto;padding:0 6vw;max-width:46rem;font:1.1rem/1.5 system-ui;color:#152e40}
 h1{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.2}
 h2{margin:2.5rem 0 1rem;font-size:1.25rem}
-a{display:block;padding:1rem 0;border-top:1px solid #cad8dc;color:#006960;text-underline-offset:.22em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:1rem 0;border-top:1px solid #cad8dc}a{display:block;color:#006960;text-underline-offset:.22em}
 a:hover,a:focus{color:#103452}small{color:#476072}
 </style>
 <main>
 <h1>How activity-dependent spike shape dynamics gate the burstlet-to-burst transition in breathing rhythms</h1>
 <h2>Interactive figures</h2>
-<a href="fig1_fig2_interactive.html">Figures 1–2 · Spike shape and neuronal dynamics</a>
-<a href="fig3_interactive.html">Figure 3 · Spike-shape dynamics</a>
-<a href="Fig5_animated.html">Figure 5 · Burstlet 8 and burst 2 animation</a>
-<small>Each viewer runs in your browser. Hosted viewers report page visits, approximate location, referring domain and tab visibility to the author’s cookieless analytics. <a href="https://github.com/RyanSeanPhillips/spike-shape-viewers/tree/main">Download the original HTML files for offline use without tracking</a></small>
+<div class="row"><a data-viewer href="fig1_fig2_interactive.html">Figures 1–2 · Spike shape and neuronal dynamics</a><a data-offline download="fig1_fig2_interactive.html" href="offline/fig1_fig2_interactive.html" style="color:#006960;white-space:nowrap;font:14px/1.6 Arial,sans-serif;padding:2px 8px" title="Save the original file for offline use">Download HTML</a></div>
+<div class="row"><a data-viewer href="fig3_interactive.html">Figure 3 · Spike-shape dynamics</a><a data-offline download="fig3_interactive.html" href="offline/fig3_interactive.html" style="color:#006960;white-space:nowrap;font:14px/1.6 Arial,sans-serif;padding:2px 8px" title="Save the original file for offline use">Download HTML</a></div>
+<div class="row"><a data-viewer href="Fig5_animated.html">Figure 5 · Burstlet 8 and burst 2 animation</a><a data-offline download="Fig5_animated.html" href="offline/Fig5_animated.html" style="color:#006960;white-space:nowrap;font:14px/1.6 Arial,sans-serif;padding:2px 8px" title="Save the original file for offline use">Download HTML</a></div>
+<small>Each viewer runs in your browser. Download HTML saves the original file for offline use. Hosted analytics count visits, link sources and download clicks, with approximate location, referring domain and tab visibility. Offline files send no analytics.</small>
 </main>
 </html>
