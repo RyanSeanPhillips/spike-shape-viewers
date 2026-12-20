@@ -11,7 +11,7 @@
   const index = file === 'index.html';
   if (location.pathname !== root + file && !(index && location.pathname === root)) return;
   const tags = new URLSearchParams(location.search).getAll('src');
-  const src = tags.length === 1 && ['coverletter','main','si','biorxiv'].includes(tags[0]) ? tags[0] : '';
+  const src = tags.length === 1 && ['coverletter','main','si','biorxiv','biorxiv-main','biorxiv-si','pnas-main','pnas-si','pnas-coverletter'].includes(tags[0]) ? tags[0] : '';
   const suffix = src ? '?src=' + src : '';
   if (index && src) document.addEventListener('DOMContentLoaded', () => {
     for (const a of document.querySelectorAll('a[data-viewer]')) a.search = suffix;
